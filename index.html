@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saga de l'Opale Dorée - Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="terminal">
+        <div class="header">
+            <h1>⚔️ SAGA DE L'OPALE DORÉE ⚔️</h1>
+            <div class="status-bar">
+                <span>Phase: <span id="phase">1 - L'INVASION</span></span>
+                <span>Jour: <span id="day">1</span></span>
+                <span>Humains: <span id="humans">0</span></span>
+                <span>Infectés: <span id="infected">0</span></span>
+                <span>Gemmes: <span id="gems">0</span></span>
+                <span>Bases H: <span id="bases-human">0</span></span>
+                <span>Bases I: <span id="bases-infected">0</span></span>
+                <span>Maria: <span id="maria-lineage">0</span></span>
+                <span>Karl: <span id="karl-lineage">0</span></span>
+            </div>
+        </div>
+        
+        <div class="main-container">
+            <div class="panel left-panel">
+                <h2>🎮 CONTRÔLES</h2>
+                <div class="commands">
+                    <button onclick="window.game.generateWorld()">[M] Générer Monde</button>
+                    <button onclick="window.game.toggleSimulation()">[ESPACE] Start/Stop</button>
+                    <button onclick="window.game.speedUp()">[+] Accélérer</button>
+                    <button onclick="window.game.speedDown()">[-] Ralentir</button>
+                    <button onclick="window.game.addCharacters()">[C] Ajouter Personnages</button>
+                    <button onclick="window.game.addGems()">[G] Ajouter Gemmes</button>
+                    <hr>
+                    <button onclick="window.game.showStats()">[L] Statistiques</button>
+                    <button onclick="window.game.saveWorld()">[CTRL+S] Sauvegarder</button>
+                    <button onclick="window.game.loadWorld()">[CTRL+L] Charger</button>
+                    <button onclick="window.game.showHelp()">[?] Aide</button>
+                </div>
+                
+                <div class="info-box">
+                    <h3>⚙️ SIMULATION</h3>
+                    <div id="simulation-info">
+                        <p>Vitesse: <span id="speed">1x</span></p>
+                        <p>État: <span id="state">Arrêtée</span></p>
+                        <p>Tour: <span id="turn">0</span></p>
+                        <p>Bronzés: <span id="tanned">0</span></p>
+                        <p>Morts: <span id="dead">0</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel center-panel">
+                <h2>🗺️ MONDE VIVANT</h2>
+                <div id="map-container">
+                    <pre id="world-map"></pre>
+                    <div id="tooltip" class="tooltip"></div>
+                </div>
+                
+                <div class="controls">
+                    <button onclick="window.game.centerOnCharacter()">[F] Suivre Personnage</button>
+                    <button onclick="window.game.toggleGrid()">[G] Grille</button>
+                    <button onclick="window.game.zoomIn()">[Z+] Zoom</button>
+                    <button onclick="window.game.zoomOut()">[Z-] Dézoom</button>
+                </div>
+                
+                <div class="event-log">
+                    <h3>📜 ÉVÉNEMENTS EN DIRECT</h3>
+                    <div id="live-events" class="output"></div>
+                </div>
+            </div>
+            
+            <div class="panel right-panel">
+                <h2>🔍 INSPECTER</h2>
+                <div id="selection-info">
+                    <p>Cliquez sur un élément de la carte pour l'inspecter</p>
+                </div>
+                
+                <div id="character-details" class="hidden">
+                    <h3>👤 PERSONNAGE</h3>
+                    <div id="char-details-content"></div>
+                    <button onclick="window.game.followCharacter()">Suivre</button>
+                </div>
+                
+                <div class="legend">
+                    <h3>🌈 LÉGENDE</h3>
+                    <div class="legend-item"><span class="color-box" style="background:#FFFFFF"></span> Humain</div>
+                    <div class="legend-item"><span class="color-box" style="background:#FFD700"></span> Gemmien</div>
+                    <div class="legend-item"><span class="color-box" style="background:#8A2BE2"></span> Néantien</div>
+                    <div class="legend-item"><span class="color-box" style="background:#FF69B4"></span> Gemme</div>
+                    <div class="legend-item"><span class="color-box" style="background:#808080"></span> Chevalier Gris</div>
+                    <div class="legend-item"><span class="color-box" style="background:#FF4500"></span> Bronzé</div>
+                    <div class="legend-item"><span class="color-box" style="background:#8B4513"></span> Peau foncée</div>
+                    <div class="legend-item"><span class="color-box" style="background:#00FF00"></span> ☀ Soleil</div>
+                    <div class="legend-item"><span class="color-box" style="background:#00FF00"></span> 🛡️ Base Humaine</div>
+                    <div class="legend-item"><span class="color-box" style="background:#FF0000"></span> 💀 Base Infectée</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="quick-keys">
+                <kbd>ESPACE</kbd> Start/Stop | 
+                <kbd>C</kbd> Personnages | 
+                <kbd>G</kbd> Gemmes | 
+                <kbd>F</kbd> Suivre | 
+                <kbd>D</kbd> Diplomatic | 
+                <kbd>L</kbd> Stats | 
+                <kbd>?</kbd> Aide
+            </div>
+        </div>
+    </div>
+    
+    <script src="universe.js"></script>
+    <script src="generator.js"></script>
+    <script src="ai.js"></script>
+    <script src="simulation.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

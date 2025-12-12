@@ -1,0 +1,7 @@
+const Config = {
+    WORLD_WIDTH: 60,
+    WORLD_HEIGHT: 40,
+    INITIAL_CHARACTERS: 15,
+    GREY_KNIGHT_HP: 1000,
+    MARIA_CHANCE: 0.05
+};
